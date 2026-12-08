@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#A3A6D6">
 <meta property="og:title" content="Полосатик — дневник настроения с котом">
 <meta property="og:description" content="Жизнь полосами. Видно, как они идут.">
-<meta property="og:image" content="https://vandomas.github.io/polosatik/img/icon.png">
-<link rel="icon" href="img/icon.png">
-<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:image" content="https://vandomas.github.io/polosatik/img/icon.png?v=5">
+<link rel="icon" href="img/icon.png?v=5">
+<link rel="apple-touch-icon" href="img/icon.png?v=5">
 <style>
   :root {
     --ink: #1A1530;
@@ -43,7 +43,7 @@
   h1, h2 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; margin: 0; }
   h1 { font-size: clamp(40px, 8.6vw, 84px); line-height: 1.04; letter-spacing: -.035em; font-weight: 700; margin-top: 44px; }
   h1, h2, .lede, .row p { text-wrap: balance; }
-  h1 .soft, h2 .soft { color: var(--ink-2); font-weight: 600; display: block; }
+  h1 .soft, h2 .soft { display: block; font-weight: 700; background: linear-gradient(90deg, #E8742A, #C8467A); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .04em; }
   .lede { max-width: 30em; margin: 18px auto 0; color: #2A2350; font-size: 18px; }
   .hero .note { color: #2E2756; }
   .cta { margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -63,7 +63,10 @@
 
   /* Feature rows: text on one side, phone on the other, sides alternate. */
   .rows { max-width: 1080px; margin: 0 auto; padding: 120px 22px 40px; }
-  main { background: linear-gradient(180deg, #FFE3CF 0%, #FFF4EC 18%, #F6EEF8 60%, #EFEAFB 100%); }
+  main { position: relative; isolation: isolate; overflow: hidden; background: #F6EAF0; }
+  main.sky { --sky: url(img/bg-dusk.webp?v=5); }
+  main.sky::before { filter: blur(18px) saturate(.75); transform: scaleY(-1); }
+  main.sky::after { background: linear-gradient(180deg, rgba(255, 246, 238, .62) 0%, rgba(255, 248, 244, .7) 45%, rgba(246, 240, 252, .66) 100%); }
   .row { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; padding: 56px 0; }
   .row h2 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.06; letter-spacing: -.03em; font-weight: 700; }
   .row p { color: #4A4670; margin: 18px 0 0; max-width: 26em; font-size: 18px; }
@@ -80,7 +83,7 @@
   .night { background: #1E2152; color: #fff; position: relative; isolation: isolate; overflow: hidden; }
   .night .row figure { --glow: rgba(130, 110, 255, .55); }
   .night .rows { padding-top: 40px; }
-  .night .row h2 .soft { color: #A9ACE6; }
+  .night .row h2 .soft { background-image: linear-gradient(90deg, #FFB27A, #FF8FB4); }
   .night .row p { color: #C9CBF2; }
 
   .yours { max-width: 1080px; margin: 0 auto; padding: 96px 22px; text-align: center; }
@@ -101,9 +104,9 @@
   .sky::before, .sky::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
   .sky::before { inset: -40px; background: var(--sky) center / cover; filter: blur(12px) saturate(.7); }
   .sky::after { inset: 0; background: linear-gradient(180deg, rgba(255, 250, 246, .42), rgba(255, 248, 242, .5)); }
-  .hero.sky { --sky: url(img/bg-dusk.webp); }
-  .final.sky { --sky: url(img/bg-dusk.webp); }
-  .night.sky { --sky: url(img/bg-night.webp); }
+  .hero.sky { --sky: url(img/bg-dusk.webp?v=5); }
+  .final.sky { --sky: url(img/bg-dusk.webp?v=5); }
+  .night.sky { --sky: url(img/bg-night.webp?v=5); }
   .night.sky::after { background: linear-gradient(180deg, rgba(20, 24, 60, .45), rgba(30, 32, 80, .3)); }
 
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
@@ -115,7 +118,7 @@
 <body>
 
 <header class="hero sky">
-  <div class="brand"><img src="img/icon.webp" alt="">Полосатик</div>
+  <div class="brand"><img src="img/icon.webp?v=5" alt="">Полосатик</div>
   <h1><span class="soft">Жизнь полосами.</span>Видно, как они идут.</h1>
   <p class="lede">Дневник настроения с рыжим котом. Отметить день — пара секунд, а в тяжёлый день хватит одного касания.</p>
   <div class="cta">
@@ -125,17 +128,17 @@
     </a>
     <span class="note">Бесплатно · для iPhone</span>
   </div>
-  <div class="hero-scene"><img src="img/scene-today.webp" alt="Экран «Сегодня» с котом и ползунками; рядом состояния кота: спокойно, подъём, спад" width="1100" height="1757"></div>
+  <div class="hero-scene"><img src="img/scene-today.webp?v=5" alt="Экран «Сегодня» с котом и ползунками; рядом состояния кота: спокойно, подъём, спад" width="1100" height="1757"></div>
 </header>
 
-<main>
+<main class="sky">
   <section class="rows">
     <div class="row">
       <div class="reveal">
         <h2><span class="soft">Подъём и спад —</span>отдельно.</h2>
         <p>Бывает и то и другое в один день, поэтому ползунков два. А если совсем плохо — наверху всегда есть кнопка «Мне тяжело»: близкие и экстренные номера в два касания.</p>
       </div>
-      <figure class="reveal"><img src="img/scene-support.webp" alt="Экран «Мне тяжело»: кнопка вынесена крупно, кот рядом, экстренные службы" width="1100" height="1757" loading="lazy"></figure>
+      <figure class="reveal"><img src="img/scene-support.webp?v=5" alt="Экран «Мне тяжело»: кнопка вынесена крупно, кот рядом, экстренные службы" width="1100" height="1757" loading="lazy"></figure>
     </div>
 
     <div class="row flip">
@@ -143,7 +146,7 @@
         <h2><span class="soft">Графики без оценок.</span>Только твои записи.</h2>
         <p>Подъём и спад за 14, 30 и 90 дней, сон из «Здоровья», события дня. Раз в неделю — спокойные наблюдения вроде «4 ночи из 7 короче твоего обычного сна». Для врача — отчёт на одну страницу.</p>
       </div>
-      <figure class="reveal"><img src="img/scene-dynamics.webp" alt="Экран «Динамика»: карточка «Заметные изменения», средний сон" width="1100" height="1757" loading="lazy"></figure>
+      <figure class="reveal"><img src="img/scene-dynamics.webp?v=5" alt="Экран «Динамика»: карточка «Заметные изменения», средний сон" width="1100" height="1757" loading="lazy"></figure>
     </div>
 
     <div class="row">
@@ -151,7 +154,7 @@
         <h2><span class="soft">Пропусков</span>не бывает.</h2>
         <p>Нет серий, очков и упрёков. Пустой день — просто пустой. Любой прошлый день можно дописать потом, когда будут силы.</p>
       </div>
-      <figure class="reveal"><img src="img/scene-diary.webp" alt="Экран «Дневник»: календарь месяца вынесен крупно" width="1100" height="1757" loading="lazy"></figure>
+      <figure class="reveal"><img src="img/scene-diary.webp?v=5" alt="Экран «Дневник»: календарь месяца вынесен крупно" width="1100" height="1757" loading="lazy"></figure>
     </div>
   </section>
 
@@ -162,13 +165,13 @@
           <h2><span class="soft">Тревожно?</span>Подышим вместе.</h2>
           <p>Цветок медленно дышит — вдох, задержка, выдох. Повторяй за ним, пока не станет тише. Ничего не нужно заполнять.</p>
         </div>
-        <figure class="reveal"><img src="img/scene-breathing.webp" alt="Экран дыхания: цветок и счёт вдоха, задержки, выдоха" width="1100" height="1757" loading="lazy"></figure>
+        <figure class="reveal"><img src="img/scene-breathing.webp?v=5" alt="Экран дыхания: цветок и счёт вдоха, задержки, выдоха" width="1100" height="1757" loading="lazy"></figure>
       </div>
     </div>
   </section>
 
   <section class="yours">
-    <h2 class="reveal"><span class="soft" style="color:var(--ink-2);font-weight:600;display:block">Записи видишь</span>только ты.</h2>
+    <h2 class="reveal"><span class="soft">Записи видишь</span>только ты.</h2>
     <div class="points">
       <div class="point reveal"><b>Без аккаунта</b><span>Ни регистрации, ни рекламы, ни аналитики.</span></div>
       <div class="point reveal"><b>Всё на телефоне</b><span>Записи не уходят на сервер. Вход можно закрыть Face ID.</span></div>
@@ -178,7 +181,7 @@
 </main>
 
 <section class="final sky">
-  <img class="icon reveal" src="img/icon.webp" alt="Иконка Полосатика: рыжий кот смотрит на месяц">
+  <img class="icon reveal" src="img/icon.webp?v=5" alt="Иконка Полосатика: рыжий кот смотрит на месяц">
   <h2 class="reveal"><span class="soft">Как ты сегодня?</span>Кот спросит.</h2>
   <div class="cta reveal">
     <a class="store" data-store aria-disabled="true"><span data-store-label>Скоро в App Store</span></a>
