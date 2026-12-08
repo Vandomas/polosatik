@@ -30,12 +30,12 @@
     font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  img { display: block; max-width: 100%; }
+  img { display: block; max-width: 100%; height: auto; }
   a { color: inherit; }
 
   /* Hero: the same dusk sky as the app icon. */
   .hero {
-    background: var(--dusk); text-align: center; overflow: hidden;
+    background: url(img/bg-dusk.webp) center top / cover, var(--dusk); text-align: center; overflow: hidden; position: relative;
     padding: calc(28px + env(safe-area-inset-top)) 22px 0;
   }
   .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; letter-spacing: -.3px; }
@@ -44,7 +44,9 @@
   h1 { font-size: clamp(40px, 8.6vw, 84px); line-height: 1.04; letter-spacing: -.035em; font-weight: 700; margin-top: 44px; }
   h1, h2, .lede, .row p { text-wrap: balance; }
   h1 .soft, h2 .soft { color: var(--ink-2); font-weight: 600; display: block; }
-  .lede { max-width: 30em; margin: 18px auto 0; color: #3E3A62; font-size: 18px; }
+  .lede { max-width: 30em; margin: 18px auto 0; color: #2A2350; font-size: 18px; }
+  .hero h1 .soft { color: rgba(255, 255, 255, .86); }
+  .hero .note { color: #2E2756; }
   .cta { margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .store {
     display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
@@ -56,29 +58,31 @@
   .store svg { width: 20px; height: 20px; }
   .note { font-size: 14px; color: #4E4A75; }
 
-  .fan { position: relative; height: clamp(420px, 92vw, 760px); max-width: 980px; margin: 44px auto 0; }
-  .fan img { position: absolute; bottom: -18%; width: clamp(190px, 41vw, 340px); filter: drop-shadow(0 30px 40px rgba(40, 25, 80, .32)); }
-  .fan .mid { left: 50%; transform: translateX(-50%); z-index: 2; width: clamp(220px, 47vw, 380px); bottom: -14%; }
-  .fan .l { left: 50%; transform: translateX(-112%) rotate(-7deg); transform-origin: bottom center; bottom: -24%; }
-  .fan .r { left: 50%; transform: translateX(12%) rotate(7deg); transform-origin: bottom center; bottom: -24%; }
+  .hero-scene { width: min(100%, 620px); margin: 36px auto -16%; position: relative; }
+  .hero-scene::before { content: ""; position: absolute; inset: 10% -20% 0; background: radial-gradient(closest-side, rgba(255, 240, 225, .7), transparent); z-index: 0; }
+  .hero-scene img { position: relative; z-index: 1; }
 
   /* Feature rows: text on one side, phone on the other, sides alternate. */
-  .rows { max-width: 1080px; margin: 0 auto; padding: 96px 22px 40px; }
+  .rows { max-width: 1080px; margin: 0 auto; padding: 120px 22px 40px; }
+  main { background: linear-gradient(180deg, #FFE3CF 0%, #FFF4EC 18%, #F6EEF8 60%, #EFEAFB 100%); }
   .row { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; padding: 56px 0; }
   .row h2 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.06; letter-spacing: -.03em; font-weight: 700; }
   .row p { color: #4A4670; margin: 18px 0 0; max-width: 26em; font-size: 18px; }
-  .row figure { margin: 0; justify-self: center; width: min(78vw, 340px); }
-  .row figure img { filter: drop-shadow(0 28px 36px rgba(40, 25, 80, .22)); }
+  .row figure { margin: 0; justify-self: center; width: min(100%, 520px); position: relative; }
+  .row figure::before { content: ""; position: absolute; inset: 0 -15%; background: radial-gradient(closest-side, var(--glow, rgba(255, 190, 150, .55)), transparent); z-index: 0; }
+  .row figure img { position: relative; z-index: 1; }
+  .row:nth-child(2) figure { --glow: rgba(170, 150, 255, .45); }
+  .row:nth-child(3) figure { --glow: rgba(255, 200, 120, .5); }
   @media (min-width: 820px) {
     .row { grid-template-columns: 1.05fr .95fr; gap: 72px; padding: 72px 0; }
     .row.flip figure { order: -1; }
   }
 
-  .night { background: linear-gradient(180deg, var(--night) 0%, var(--night-2) 70%, #4A3F9E 100%); color: #fff; }
+  .night { background: url(img/bg-night.webp) center / cover, var(--night); color: #fff; }
+  .night .row figure { --glow: rgba(130, 110, 255, .55); }
   .night .rows { padding-top: 40px; }
   .night .row h2 .soft { color: #A9ACE6; }
   .night .row p { color: #C9CBF2; }
-  .night .row figure img { filter: drop-shadow(0 28px 40px rgba(0, 0, 0, .45)); }
 
   .yours { max-width: 1080px; margin: 0 auto; padding: 96px 22px; text-align: center; }
   .yours h2 { font-size: clamp(32px, 5.4vw, 52px); letter-spacing: -.03em; line-height: 1.06; }
@@ -88,7 +92,7 @@
   .point b { display: block; font-size: 19px; letter-spacing: -.2px; margin-bottom: 6px; }
   .point span { color: #5B5780; }
 
-  .final { background: var(--dusk); text-align: center; padding: 96px 22px calc(40px + env(safe-area-inset-bottom)); }
+  .final { background: url(img/bg-dusk.webp) center bottom / cover, var(--dusk); text-align: center; padding: 96px 22px calc(40px + env(safe-area-inset-bottom)); }
   .final img.icon { width: 120px; height: 120px; border-radius: 27px; margin: 0 auto; box-shadow: 0 18px 40px rgba(40, 25, 80, .3); }
   .final h2 { font-size: clamp(32px, 5.4vw, 52px); letter-spacing: -.03em; line-height: 1.06; margin-top: 28px; }
   footer { margin-top: 72px; font-size: 14px; color: #4E4A75; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
@@ -113,11 +117,7 @@
     </a>
     <span class="note">Бесплатно · для iPhone</span>
   </div>
-  <div class="fan" aria-hidden="true">
-    <img class="l" src="img/phone-dynamics.webp" alt="">
-    <img class="r" src="img/phone-diary.webp" alt="">
-    <img class="mid" src="img/phone-today.webp" alt="">
-  </div>
+  <div class="hero-scene"><img src="img/scene-today.webp" alt="Экран «Сегодня» с котом и ползунками; рядом состояния кота: спокойно, подъём, спад" width="1100" height="1757"></div>
 </header>
 
 <main>
@@ -125,9 +125,9 @@
     <div class="row">
       <div class="reveal">
         <h2><span class="soft">Подъём и спад —</span>отдельно.</h2>
-        <p>Бывает и то и другое в один день, поэтому ползунков два. Рядом энергия, тревога и раздражение — их можно не трогать. Кот и небо над ним отвечают на каждое движение.</p>
+        <p>Бывает и то и другое в один день, поэтому ползунков два. А если совсем плохо — наверху всегда есть кнопка «Мне тяжело»: близкие и экстренные номера в два касания.</p>
       </div>
-      <figure class="reveal"><img src="img/phone-today.webp" alt="Экран «Сегодня»: кот, ползунки подъёма и спада, сон" loading="lazy"></figure>
+      <figure class="reveal"><img src="img/scene-support.webp" alt="Экран «Мне тяжело»: кнопка вынесена крупно, кот рядом, экстренные службы" width="1100" height="1757" loading="lazy"></figure>
     </div>
 
     <div class="row flip">
@@ -135,7 +135,7 @@
         <h2><span class="soft">Графики без оценок.</span>Только твои записи.</h2>
         <p>Подъём и спад за 14, 30 и 90 дней, сон из «Здоровья», события дня. Раз в неделю — спокойные наблюдения вроде «4 ночи из 7 короче твоего обычного сна». Для врача — отчёт на одну страницу.</p>
       </div>
-      <figure class="reveal"><img src="img/phone-dynamics.webp" alt="Экран «Динамика»: линии подъёма и спада, заметные изменения за неделю" loading="lazy"></figure>
+      <figure class="reveal"><img src="img/scene-dynamics.webp" alt="Экран «Динамика»: карточка «Заметные изменения», средний сон" width="1100" height="1757" loading="lazy"></figure>
     </div>
 
     <div class="row">
@@ -143,7 +143,7 @@
         <h2><span class="soft">Пропусков</span>не бывает.</h2>
         <p>Нет серий, очков и упрёков. Пустой день — просто пустой. Любой прошлый день можно дописать потом, когда будут силы.</p>
       </div>
-      <figure class="reveal"><img src="img/phone-diary.webp" alt="Экран «Дневник»: календарь месяца и заметки" loading="lazy"></figure>
+      <figure class="reveal"><img src="img/scene-diary.webp" alt="Экран «Дневник»: календарь месяца вынесен крупно" width="1100" height="1757" loading="lazy"></figure>
     </div>
   </section>
 
@@ -151,10 +151,10 @@
     <div class="rows">
       <div class="row flip">
         <div class="reveal">
-          <h2><span class="soft">Когда тяжело —</span>кнопка всегда рядом.</h2>
-          <p>Подышать вместе с цветком, позвонить близкому, найти экстренные номера. Ничего не нужно заполнять.</p>
+          <h2><span class="soft">Тревожно?</span>Подышим вместе.</h2>
+          <p>Цветок медленно дышит — вдох, задержка, выдох. Повторяй за ним, пока не станет тише. Ничего не нужно заполнять.</p>
         </div>
-        <figure class="reveal"><img src="img/phone-breathing.webp" alt="Экран дыхания: светящийся цветок и счёт вдоха" loading="lazy"></figure>
+        <figure class="reveal"><img src="img/scene-breathing.webp" alt="Экран дыхания: цветок и счёт вдоха, задержки, выдоха" width="1100" height="1757" loading="lazy"></figure>
       </div>
     </div>
   </section>
