@@ -43,11 +43,13 @@
   h1, h2 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; margin: 0; }
   h1 { font-size: clamp(40px, 8.6vw, 84px); line-height: 1.04; letter-spacing: -.035em; font-weight: 700; margin-top: 44px; }
   h1, h2, .lede, .row p { text-wrap: balance; }
-  /* The first line of each headline sits on a hand-drawn marker stripe: a nod to the name, and
-     dark text on a light stroke reads far better than coloured text on the sky (see docs/research). */
-  :root { --stroke: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 60%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FFB774%22/%3E%3Cstop offset=%220.5%22 stop-color=%22%23FF9C7C%22/%3E%3Cstop offset=%221%22 stop-color=%22%23FF8DAB%22/%3E%3C/linearGradient%3E%3Cfilter id=%22r%22 x=%22-5%25%22 y=%22-30%25%22 width=%22110%25%22 height=%22160%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.5%22 numOctaves=%222%22 seed=%227%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%224%22/%3E%3C/filter%3E%3C/defs%3E%3Cg filter=%22url%28%23r%29%22%3E%3Cpath d=%22M6 11C80 5 170 9 250 5C320 2 370 3 394 7C399 19 399 40 392 52C330 56 250 53 170 57C110 59 50 58 10 56C2 46 1 23 6 11Z%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M20 20C140 18 260 17 380 16%22 stroke=%22%23fff%22 stroke-opacity=%220.14%22 stroke-width=%222%22 fill=%22none%22/%3E%3Cpath d=%22M20 31C140 29 260 28 380 27%22 stroke=%22%23fff%22 stroke-opacity=%220.14%22 stroke-width=%222%22 fill=%22none%22/%3E%3Cpath d=%22M20 42C140 40 260 39 380 38%22 stroke=%22%23fff%22 stroke-opacity=%220.14%22 stroke-width=%222%22 fill=%22none%22/%3E%3C/g%3E%3C/svg%3E"); --stroke-night: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 60%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23D9612C%22/%3E%3Cstop offset=%220.5%22 stop-color=%22%23CF4B4C%22/%3E%3Cstop offset=%221%22 stop-color=%22%23BE3C78%22/%3E%3C/linearGradient%3E%3Cfilter id=%22r%22 x=%22-5%25%22 y=%22-30%25%22 width=%22110%25%22 height=%22160%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.5%22 numOctaves=%222%22 seed=%227%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%224%22/%3E%3C/filter%3E%3C/defs%3E%3Cg filter=%22url%28%23r%29%22%3E%3Cpath d=%22M6 11C80 5 170 9 250 5C320 2 370 3 394 7C399 19 399 40 392 52C330 56 250 53 170 57C110 59 50 58 10 56C2 46 1 23 6 11Z%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M20 20C140 18 260 17 380 16%22 stroke=%22%23fff%22 stroke-opacity=%220.1%22 stroke-width=%222%22 fill=%22none%22/%3E%3Cpath d=%22M20 31C140 29 260 28 380 27%22 stroke=%22%23fff%22 stroke-opacity=%220.1%22 stroke-width=%222%22 fill=%22none%22/%3E%3Cpath d=%22M20 42C140 40 260 39 380 38%22 stroke=%22%23fff%22 stroke-opacity=%220.1%22 stroke-width=%222%22 fill=%22none%22/%3E%3C/g%3E%3C/svg%3E"); }
+  /* The first line of each headline sits on a hand-drawn marker stripe: a nod to the name. The
+     stroke is what keeps the coloured text readable: the same colours straight on the sky blended
+     into it (see docs/research). */
+  :root { --stroke: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 60%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FFB774%22/%3E%3Cstop offset=%220.5%22 stop-color=%22%23FF9C7C%22/%3E%3Cstop offset=%221%22 stop-color=%22%23FF8DAB%22/%3E%3C/linearGradient%3E%3Cfilter id=%22r%22 x=%22-5%25%22 y=%22-30%25%22 width=%22110%25%22 height=%22160%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.5%22 numOctaves=%222%22 seed=%227%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%224%22/%3E%3C/filter%3E%3C/defs%3E%3Cg filter=%22url%28%23r%29%22%3E%3Cpath d=%22M6 11C80 5 170 9 250 5C320 2 370 3 394 7C399 19 399 40 392 52C330 56 250 53 170 57C110 59 50 58 10 56C2 46 1 23 6 11Z%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M20 20C140 18 260 17 380 16%22 stroke=%22%23fff%22 stroke-opacity=%220.14%22 stroke-width=%222%22 fill=%22none%22/%3E%3Cpath d=%22M20 31C140 29 260 28 380 27%22 stroke=%22%23fff%22 stroke-opacity=%220.14%22 stroke-width=%222%22 fill=%22none%22/%3E%3Cpath d=%22M20 42C140 40 260 39 380 38%22 stroke=%22%23fff%22 stroke-opacity=%220.14%22 stroke-width=%222%22 fill=%22none%22/%3E%3C/g%3E%3C/svg%3E"); --stroke-night: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 60%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23A5381F%22/%3E%3Cstop offset=%220.5%22 stop-color=%22%239A2C3E%22/%3E%3Cstop offset=%221%22 stop-color=%22%2386275F%22/%3E%3C/linearGradient%3E%3Cfilter id=%22r%22 x=%22-5%25%22 y=%22-30%25%22 width=%22110%25%22 height=%22160%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.5%22 numOctaves=%222%22 seed=%227%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%224%22/%3E%3C/filter%3E%3C/defs%3E%3Cg filter=%22url%28%23r%29%22%3E%3Cpath d=%22M6 11C80 5 170 9 250 5C320 2 370 3 394 7C399 19 399 40 392 52C330 56 250 53 170 57C110 59 50 58 10 56C2 46 1 23 6 11Z%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M20 20C140 18 260 17 380 16%22 stroke=%22%23fff%22 stroke-opacity=%220.08%22 stroke-width=%222%22 fill=%22none%22/%3E%3Cpath d=%22M20 31C140 29 260 28 380 27%22 stroke=%22%23fff%22 stroke-opacity=%220.08%22 stroke-width=%222%22 fill=%22none%22/%3E%3Cpath d=%22M20 42C140 40 260 39 380 38%22 stroke=%22%23fff%22 stroke-opacity=%220.08%22 stroke-width=%222%22 fill=%22none%22/%3E%3C/g%3E%3C/svg%3E"); }
   h1 .soft, h2 .soft { display: block; font-weight: 700; }
   .soft mark { color: inherit; background: var(--stroke) 0 72% / 100% .7em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .16em; margin: 0 -.16em; }
+  .soft mark > span { background: linear-gradient(90deg, #B8265C, #7C2E91); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-right: .04em; margin-right: -.04em; }
   @keyframes stroke { from { background-size: 0% .7em; } }
   .hero h1 mark { animation: stroke .8s .35s cubic-bezier(.3, .7, .2, 1) both; }
   .reveal .soft mark { background-size: 0% .7em; }
@@ -91,8 +93,8 @@
   .night { background: #1E2152; color: #fff; position: relative; isolation: isolate; overflow: hidden; }
   .night .row figure { --glow: rgba(130, 110, 255, .55); }
   .night .rows { padding-top: 40px; }
-  .night .row h2 .soft { color: #FFF3EA; }
   .night .soft mark { background-image: var(--stroke-night); }
+  .night .soft mark > span { background-image: linear-gradient(90deg, #FFB27A, #FF8FB4); }
   .night .row p { color: #C9CBF2; }
 
   .yours { max-width: 1080px; margin: 0 auto; padding: 96px 22px; text-align: center; }
@@ -131,7 +133,7 @@
 
 <header class="hero sky">
   <div class="brand"><img src="img/icon.webp?v=9" alt="">Полосатик</div>
-  <h1><span class="soft"><mark>Жизнь полосами.</mark></span>Видно, как они идут.</h1>
+  <h1><span class="soft"><mark><span>Жизнь полосами.</span></mark></span>Видно, как они идут.</h1>
   <p class="lede">Отмечай, как прошёл день, и со временем станет видно, как меняются настроение, сон и силы. В тяжёлый день хватит одного касания.</p>
   <div class="cta">
     <a class="store" data-store aria-disabled="true">
@@ -147,7 +149,7 @@
   <section class="rows">
     <div class="row">
       <div class="reveal">
-        <h2><span class="soft"><mark>Два ползунка</mark></span>помогают лучше себя понять.</h2>
+        <h2><span class="soft"><mark><span>Два ползунка</span></mark></span>помогают лучше себя понять.</h2>
         <p>Подъём и спад отмечаются отдельно, поэтому видно и смешанные дни, когда бывает и то и другое. Со временем графики покажут, как одно сменяет другое и при чём тут сон.</p>
       </div>
       <figure class="reveal"><img src="img/scene-dynamics.webp?v=9" alt="Экран «Динамика»: графики подъёма и спада, наблюдения за неделю" width="689" height="1100" loading="lazy"></figure>
@@ -155,7 +157,7 @@
 
     <div class="row flip">
       <div class="reveal">
-        <h2><span class="soft"><mark>Пропустила день?</mark></span>Ничего страшного.</h2>
+        <h2><span class="soft"><mark><span>Пропустила день?</span></mark></span>Ничего страшного.</h2>
         <p>Здесь нет серий, очков и упрёков. Любой прошлый день можно дописать потом, когда появятся силы.</p>
       </div>
       <figure class="reveal"><img src="img/scene-diary.webp?v=9" alt="Экран «Дневник»: календарь месяца и заметки" width="689" height="1100" loading="lazy"></figure>
@@ -163,7 +165,7 @@
 
     <div class="row">
       <div class="reveal">
-        <h2><span class="soft"><mark>Когда совсем плохо,</mark></span>помощь рядом.</h2>
+        <h2><span class="soft"><mark><span>Когда совсем плохо,</span></mark></span>помощь рядом.</h2>
         <p>Кнопка «Мне тяжело» всегда наверху экрана. За ней близкие и экстренные номера, а заполнять ничего не нужно.</p>
       </div>
       <figure class="reveal"><img src="img/scene-support.webp?v=9" alt="Экран «Мне тяжело»: близкие и экстренные номера" width="689" height="1100" loading="lazy"></figure>
@@ -174,7 +176,7 @@
     <div class="rows">
       <div class="row flip">
         <div class="reveal">
-          <h2><span class="soft"><mark>Тревожно?</mark></span>Подышим вместе.</h2>
+          <h2><span class="soft"><mark><span>Тревожно?</span></mark></span>Подышим вместе.</h2>
           <p>Цветок медленно раскрывается и закрывается: вдох, задержка, выдох. Повторяй за ним, пока не станет спокойнее.</p>
         </div>
         <figure class="reveal"><img src="img/scene-breathing.webp?v=9" alt="Экран дыхания: цветок и счёт вдоха, задержки, выдоха" width="1100" height="1757" loading="lazy"></figure>
@@ -183,7 +185,7 @@
   </section>
 
   <section class="yours">
-    <h2 class="reveal"><span class="soft"><mark>Записи видишь</mark></span>только ты.</h2>
+    <h2 class="reveal"><span class="soft"><mark><span>Записи видишь</span></mark></span>только ты.</h2>
     <div class="points">
       <div class="point reveal"><b>Без регистрации</b><span>Ни аккаунта, ни рекламы, ни аналитики.</span></div>
       <div class="point reveal"><b>Всё хранится на телефоне</b><span>Записи никуда не отправляются. Дневник можно закрыть Face ID.</span></div>
@@ -194,7 +196,7 @@
 
 <section class="final sky">
   <img class="icon reveal" src="img/icon.webp?v=9" alt="Иконка Полосатика: рыжий кот смотрит на месяц">
-  <h2 class="reveal"><span class="soft"><mark>Как ты сегодня?</mark></span>Начни с одного касания.</h2>
+  <h2 class="reveal"><span class="soft"><mark><span>Как ты сегодня?</span></mark></span>Начни с одного касания.</h2>
   <div class="cta reveal">
     <a class="store" data-store aria-disabled="true"><span data-store-label>Скоро в App Store</span></a>
   </div>
