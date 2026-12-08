@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Полосатик: дневник настроения с котом</title>
-<meta name="description" content="Отмечай, как ты, за пару секунд. Подъём и спад отдельно, сон, отчёт для врача. Записи остаются только на твоём телефоне.">
+<meta name="description" content="Дневник настроения на каждый день. Отмечай, как ты, и со временем станет видно, как меняются настроение, сон и силы. Записи остаются только на твоём телефоне.">
 <meta name="theme-color" content="#A3A6D6">
 <meta property="og:title" content="Полосатик: дневник настроения с котом">
 <meta property="og:description" content="Жизнь полосами. Видно, как они идут.">
-<meta property="og:image" content="https://vandomas.github.io/polosatik/img/icon.png?v=7">
-<link rel="icon" href="img/icon.png?v=7">
-<link rel="apple-touch-icon" href="img/icon.png?v=7">
+<meta property="og:image" content="https://vandomas.github.io/polosatik/img/icon.png?v=8">
+<link rel="icon" href="img/icon.png?v=8">
+<link rel="apple-touch-icon" href="img/icon.png?v=8">
 <style>
   :root {
     --ink: #1A1530;
@@ -64,7 +64,7 @@
   /* Feature rows: text on one side, phone on the other, sides alternate. */
   .rows { max-width: 1080px; margin: 0 auto; padding: 120px 22px 40px; }
   main { position: relative; isolation: isolate; overflow: hidden; background: #F6EAF0; }
-  main.sky { --sky: url(img/bg-dusk.webp?v=7); }
+  main.sky { --sky: url(img/bg-dusk.webp?v=8); }
   main.sky::before { filter: blur(18px) saturate(.75); transform: scaleY(-1); }
   main.sky::after { background: linear-gradient(180deg, rgba(255, 246, 238, .62) 0%, rgba(255, 248, 244, .7) 45%, rgba(246, 240, 252, .66) 100%); }
   .row { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; padding: 56px 0; }
@@ -104,9 +104,9 @@
   .sky::before, .sky::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
   .sky::before { inset: -40px; background: var(--sky) center / cover; filter: blur(12px) saturate(.7); }
   .sky::after { inset: 0; background: linear-gradient(180deg, rgba(255, 250, 246, .42), rgba(255, 248, 242, .5)); }
-  .hero.sky { --sky: url(img/bg-dusk.webp?v=7); }
-  .final.sky { --sky: url(img/bg-dusk.webp?v=7); }
-  .night.sky { --sky: url(img/bg-night.webp?v=7); }
+  .hero.sky { --sky: url(img/bg-dusk.webp?v=8); }
+  .final.sky { --sky: url(img/bg-dusk.webp?v=8); }
+  .night.sky { --sky: url(img/bg-night.webp?v=8); }
   .night.sky::after { background: linear-gradient(180deg, rgba(20, 24, 60, .45), rgba(30, 32, 80, .3)); }
 
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
@@ -118,43 +118,43 @@
 <body>
 
 <header class="hero sky">
-  <div class="brand"><img src="img/icon.webp?v=7" alt="">Полосатик</div>
+  <div class="brand"><img src="img/icon.webp?v=8" alt="">Полосатик</div>
   <h1><span class="soft">Жизнь полосами.</span>Видно, как они идут.</h1>
-  <p class="lede">Дневник настроения с рыжим котом. Отметить день можно за пару секунд, а в тяжёлый день хватит одного касания.</p>
+  <p class="lede">Отмечай, как прошёл день, и со временем станет видно, как меняются настроение, сон и силы. В тяжёлый день хватит одного касания.</p>
   <div class="cta">
     <a class="store" data-store aria-disabled="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>
       <span data-store-label>Скоро в App Store</span>
     </a>
-    <span class="note">Бесплатно · для iPhone</span>
+    <span class="note">Бесплатно, для iPhone</span>
   </div>
-  <div class="hero-scene"><img src="img/scene-today.webp?v=7" alt="Экран «Сегодня» с котом и ползунками; рядом состояния кота: спокойно, подъём, спад" width="1100" height="1757"></div>
+  <div class="hero-scene"><img src="img/scene-today.webp?v=8" alt="Экран «Сегодня» с котом и ползунками; рядом состояния кота: спокойно, подъём, спад" width="1100" height="1757"></div>
 </header>
 
 <main class="sky">
   <section class="rows">
     <div class="row">
       <div class="reveal">
-        <h2><span class="soft">Подъём и спад</span>по отдельности.</h2>
-        <p>Бывает и то и другое в один день, поэтому ползунков два. А если совсем плохо, наверху всегда есть кнопка «Мне тяжело»: близкие и экстренные номера в два касания.</p>
+        <h2><span class="soft">Два ползунка</span>помогают лучше себя понять.</h2>
+        <p>Подъём и спад отмечаются отдельно, поэтому видно и смешанные дни, когда бывает и то и другое. Со временем графики покажут, как одно сменяет другое и при чём тут сон.</p>
       </div>
-      <figure class="reveal"><img src="img/scene-support.webp?v=7" alt="Экран «Мне тяжело»: кнопка вынесена крупно, кот рядом, экстренные службы" width="1100" height="1757" loading="lazy"></figure>
+      <figure class="reveal"><img src="img/scene-dynamics.webp?v=8" alt="Экран «Динамика»: графики подъёма и спада, наблюдения за неделю" width="689" height="1100" loading="lazy"></figure>
     </div>
 
     <div class="row flip">
       <div class="reveal">
-        <h2><span class="soft">Графики без оценок.</span>Только твои записи.</h2>
-        <p>Подъём и спад за 14, 30 и 90 дней, сон из «Здоровья», события дня. Раз в неделю приходят спокойные наблюдения вроде «4 ночи из 7 короче твоего обычного сна». Для врача есть отчёт на одну страницу.</p>
+        <h2><span class="soft">Пропустила день?</span>Ничего страшного.</h2>
+        <p>Здесь нет серий, очков и упрёков. Любой прошлый день можно дописать потом, когда появятся силы.</p>
       </div>
-      <figure class="reveal"><img src="img/scene-dynamics.webp?v=7" alt="Экран «Динамика»: карточка «Заметные изменения», средний сон" width="1100" height="1757" loading="lazy"></figure>
+      <figure class="reveal"><img src="img/scene-diary.webp?v=8" alt="Экран «Дневник»: календарь месяца и заметки" width="689" height="1100" loading="lazy"></figure>
     </div>
 
     <div class="row">
       <div class="reveal">
-        <h2><span class="soft">Пропусков</span>не бывает.</h2>
-        <p>Нет серий, очков и упрёков. Пустой день просто остаётся пустым. Любой прошлый день можно дописать потом, когда будут силы.</p>
+        <h2><span class="soft">Когда совсем плохо,</span>помощь рядом.</h2>
+        <p>Кнопка «Мне тяжело» всегда наверху экрана. За ней близкие и экстренные номера, а заполнять ничего не нужно.</p>
       </div>
-      <figure class="reveal"><img src="img/scene-diary.webp?v=7" alt="Экран «Дневник»: календарь месяца вынесен крупно" width="1100" height="1757" loading="lazy"></figure>
+      <figure class="reveal"><img src="img/scene-support.webp?v=8" alt="Экран «Мне тяжело»: близкие и экстренные номера" width="689" height="1100" loading="lazy"></figure>
     </div>
   </section>
 
@@ -163,9 +163,9 @@
       <div class="row flip">
         <div class="reveal">
           <h2><span class="soft">Тревожно?</span>Подышим вместе.</h2>
-          <p>Цветок медленно дышит: вдох, задержка, выдох. Повторяй за ним, пока не станет тише. Ничего не нужно заполнять.</p>
+          <p>Цветок медленно раскрывается и закрывается: вдох, задержка, выдох. Повторяй за ним, пока не станет спокойнее.</p>
         </div>
-        <figure class="reveal"><img src="img/scene-breathing.webp?v=7" alt="Экран дыхания: цветок и счёт вдоха, задержки, выдоха" width="1100" height="1757" loading="lazy"></figure>
+        <figure class="reveal"><img src="img/scene-breathing.webp?v=8" alt="Экран дыхания: цветок и счёт вдоха, задержки, выдоха" width="1100" height="1757" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -173,20 +173,20 @@
   <section class="yours">
     <h2 class="reveal"><span class="soft">Записи видишь</span>только ты.</h2>
     <div class="points">
-      <div class="point reveal"><b>Без аккаунта</b><span>Ни регистрации, ни рекламы, ни аналитики.</span></div>
-      <div class="point reveal"><b>Всё на телефоне</b><span>Записи не уходят на сервер. Вход можно закрыть Face ID.</span></div>
-      <div class="point reveal"><b>Делишься сама</b><span>Отчёт для врача и копию записей ты отправляешь сама, когда решишь.</span></div>
+      <div class="point reveal"><b>Без регистрации</b><span>Ни аккаунта, ни рекламы, ни аналитики.</span></div>
+      <div class="point reveal"><b>Всё хранится на телефоне</b><span>Записи никуда не отправляются. Дневник можно закрыть Face ID.</span></div>
+      <div class="point reveal"><b>Отчёт для врача, когда нужно</b><span>Одна страница с графиками за 2–12 недель. Отправляешь сама, если захочешь.</span></div>
     </div>
   </section>
 </main>
 
 <section class="final sky">
-  <img class="icon reveal" src="img/icon.webp?v=7" alt="Иконка Полосатика: рыжий кот смотрит на месяц">
-  <h2 class="reveal"><span class="soft">Как ты сегодня?</span>Кот спросит.</h2>
+  <img class="icon reveal" src="img/icon.webp?v=8" alt="Иконка Полосатика: рыжий кот смотрит на месяц">
+  <h2 class="reveal"><span class="soft">Как ты сегодня?</span>Начни с одного касания.</h2>
   <div class="cta reveal">
     <a class="store" data-store aria-disabled="true"><span data-store-label>Скоро в App Store</span></a>
   </div>
-  <p class="disclaimer">Полосатик помогает наблюдать за собой. Он не ставит диагнозов и не заменяет врача. Если опасно прямо сейчас, звони 112.</p>
+  <p class="disclaimer">Полосатик помогает наблюдать за собой, но не ставит диагнозов и не заменяет врача. Если опасно прямо сейчас, звони 112.</p>
   <footer>
     <a href="privacy.html">Политика конфиденциальности</a>
     <a href="mailto:vandcim@gmail.com">vandcim@gmail.com</a>
