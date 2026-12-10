@@ -80,6 +80,8 @@
   .row { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; padding: 56px 0; }
   .row h2 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.06; letter-spacing: -.03em; font-weight: 700; }
   .row p { color: #4A4670; margin: 18px 0 0; max-width: 26em; font-size: 18px; }
+  .support-row { position: relative; isolation: isolate; }
+  .support-row::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: linear-gradient(90deg, rgba(255,244,240,.6), rgba(255,244,240,.25)), url(img/bg-dusk.webp?v=9) center 60% / cover; mask-image: linear-gradient(transparent, black 16%, black 84%, transparent); pointer-events: none; }
   .row figure { margin: 0; justify-self: center; width: min(100%, 520px); position: relative; }
   .row figure::before { content: ""; position: absolute; inset: 0 -15%; background: radial-gradient(closest-side, var(--glow, rgba(255, 190, 150, .55)), transparent); z-index: 0; }
   .row figure img { position: relative; z-index: 1; }
@@ -163,12 +165,12 @@
       <figure class="reveal"><img src="img/scene-diary.webp?v=9" alt="Экран «Дневник»: календарь месяца и заметки" width="689" height="1100" loading="lazy"></figure>
     </div>
 
-    <div class="row">
+    <div class="row support-row">
       <div class="reveal">
         <h2><span class="soft"><mark><span>Когда совсем плохо,</span></mark></span>помощь рядом.</h2>
         <p>Кнопка «Мне тяжело» всегда наверху экрана. За ней близкие и экстренные номера, а заполнять ничего не нужно.</p>
       </div>
-      <figure class="reveal"><img src="img/scene-support.webp?v=9" alt="Экран «Мне тяжело»: близкие и экстренные номера" width="689" height="1100" loading="lazy"></figure>
+      <figure class="reveal"><img src="img/scene-support.webp?v=10" alt="Экран «Мне тяжело»: близкие и экстренные номера" width="720" height="1320" loading="lazy"></figure>
     </div>
   </section>
 
