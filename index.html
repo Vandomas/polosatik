@@ -210,16 +210,20 @@
 </section>
 
 <script>
-  // One place to change when the app goes live: TestFlight first, App Store later.
+  // One place to change when the app goes live: direct install first, App Store later.
   // The QR code on the gift points at this page, so the card never needs reprinting.
-  const STORE_URL = "";
-  const STORE_LABEL = "Скачать в App Store";
+  const STORE_URL = "itms-services://?action=download-manifest&url=https%3A%2F%2Fvandomas.github.io%2Fpolosatik%2Fapp%2Fmanifest.plist";
+  const STORE_LABEL = "Установить";
 
   if (STORE_URL) {
     document.querySelectorAll("[data-store]").forEach(a => {
       a.href = STORE_URL;
       a.removeAttribute("aria-disabled");
       a.querySelector("[data-store-label]").textContent = STORE_LABEL;
+      // iOS gives no sign in Safari once the install starts.
+      a.addEventListener("click", () => {
+        a.querySelector("[data-store-label]").textContent = "Кот уже в пути";
+      });
     });
   }
 
